@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile - CropCare AI</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <style>
+    body { background:#f1f5f9; padding:2rem; }
+    .container { background:white; padding:2rem; border-radius:12px; max-width:550px; }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2 class="mb-4">👤 My Profile</h2>
+
+  {% if message %}
+    <div class="alert alert-success">{{ message }}</div>
+  {% endif %}
+
+  <form method="POST">
+    <label>Name</label>
+    <input name="name" class="form-control mb-3" value="{{ user.name }}" required>
+
+    <label>Email (cannot change)</label>
+    <input class="form-control mb-3" value="{{ user.email }}" disabled>
+
+    <label>Region</label>
+    <select name="region" class="form-control mb-3" required>
+      <option {{ 'selected' if user.region=='Uttar Pradesh' else '' }}>Uttar Pradesh</option>
+      <option {{ 'selected' if user.region=='Bihar' else '' }}>Bihar</option>
+      <option {{ 'selected' if user.region=='Madhya Pradesh' else '' }}>Madhya Pradesh</option>
+      <option {{ 'selected' if user.region=='Punjab' else '' }}>Punjab</option>
+      <option {{ 'selected' if user.region=='Haryana' else '' }}>Haryana</option>
+      <option {{ 'selected' if user.region=='Maharashtra' else '' }}>Maharashtra</option>
+      <option {{ 'selected' if user.region=='Gujarat' else '' }}>Gujarat</option>
+      <option {{ 'selected' if user.region=='West Bengal' else '' }}>West Bengal</option>
+      <option {{ 'selected' if user.region=='Karnataka' else '' }}>Karnataka</option>
+      <option {{ 'selected' if user.region=='Tamil Nadu' else '' }}>Tamil Nadu</option>
+    </select>
+
+    <label>Phone</label>
+    <input name="phone" class="form-control mb-3" value="{{ user.phone }}">
+
+    <label>Age</label>
+    <input name="age" class="form-control mb-3" value="{{ user.age }}">
+
+    <label>Farm Area (Acres)</label>
+    <input name="farm_area" class="form-control mb-4" value="{{ user.farm_area }}">
+
+    <button class="btn btn-primary w-100">Update Profile</button>
+  </form>
+
+  <a href="/" class="btn btn-secondary mt-3 w-100">⬅ Back to Home</a>
+
+</div>
+
+</body>
+</html>

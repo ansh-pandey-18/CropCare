@@ -1,0 +1,28 @@
+# --- Core Deep Learning Framework ---
+torch>=2.0.0              # PyTorch: main deep learning library
+torchvision>=0.15.0       # For image models, transforms, and datasets
+torchaudio>=2.0.0         # Optional, for consistent PyTorch installation (safe to keep)
+
+# --- Image Processing & Data Handling ---
+numpy>=1.24.0             # Numerical computations, arrays, tensor ops
+pillow>=10.0.0            # Image reading, conversion, saving
+opencv-python>=4.8.0      # Optional, for image preprocessing / webcam input
+
+# --- Data Science & Visualization ---
+pandas>=2.0.0             # Dataset handling, tabular data
+scikit-learn>=1.3.0       # Data splitting, metrics, ML utils
+matplotlib>=3.7.0         # Plotting graphs (loss, accuracy)
+seaborn>=0.12.0           # Enhanced statistical plotting
+tqdm>=4.65.0              # Progress bars during training/testing
+
+# --- Model Architectures ---
+efficientnet-pytorch>=0.7.1   # EfficientNet-B3 model backbone
+
+# --- Web Frameworks (for Frontend) ---
+flask>=3.0.0               # Lightweight backend API server
+streamlit>=1.38.0          # Frontend UI for uploading images and showing results
+
+# --- Utilities & Compatibility ---
+argparse                   # Command-line argument parsing
+pathlib                    # Path handling across OS
+typing-extensions          # For modern Python typing hints

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CropCare Studio</title>
+
+<!-- Bootstrap -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<style>
+:root{
+  --bg1:#071026;
+  --bg2:#0f1724;
+  --accent1:#00d9ff;
+  --accent2:#4facfe;
+  --glass: rgba(255,255,255,0.04);
+}
+body{
+  background: radial-gradient(1000px 500px at 10% 10%, rgba(0,217,255,0.05), transparent),
+              linear-gradient(180deg, var(--bg1), var(--bg2));
+  font-family: "Inter", sans-serif;
+  color: #e9f2fa;
+  overflow-x:hidden;
+  margin:0;
+  padding-bottom:60px;
+}
+
+/* Navbar */
+.topbar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:18px 28px;
+}
+.nav-actions a{
+  margin-left:12px; padding:8px 14px;
+  text-decoration:none; border-radius:10px;
+  border:1px solid rgba(255,255,255,0.08);
+  color:#d9e6f5;
+  font-weight:500;
+}
+
+/* Hero */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:40px; padding:40px;
+  max-width:1200px; margin:0 auto;
+}
+h1{
+  background:linear-gradient(90deg,#fff,var(--accent1));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  font-size:44px; font-weight:800; margin:0 0 12px;
+}
+.lead{ font-size:17px; opacity:0.85; margin-bottom:14px; }
+.btn-main{
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  border:none;color:#04212a;padding:12px 22px;border-radius:12px;font-weight:700;
+}
+
+/* mascot */
+.mascot-box{
+  height:420px;width:420px;border-radius:18px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+
+/* upload card */
+.upload-card{
+  background:rgba(255,255,255,0.05); padding:28px; border-radius:14px;
+  max-width:960px; margin:30px auto; border:1px solid rgba(255,255,255,0.06);
+}
+.result-card{ margin-top:18px; padding:18px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.05); }
+
+/* small helpers */
+.kv { color: rgba(255,255,255,0.8); font-weight:600; }
+.small-muted { color: rgba(255,255,255,0.6); font-size:13px; }
+@media (max-width:980px){
+  .hero { grid-template-columns:1fr; padding:20px; gap:18px; }
+  .mascot-box{ width:100%; height:320px; }
+  h1{ font-size:32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="topbar">
+  <div class="d-flex align-items-center gap-3">
+    <div style="font-size:36px">🌿</div>
+    <div>
+      <div style="font-size:12px;opacity:0.7">AI • Agriculture • Assist</div>
+      <div style="font-size:18px;font-weight:800">CropCare Studio</div>
+    </div>
+  </div>
+
+  <nav class="nav-actions">
+    <a href="/dashboard" target="_blank">Dashboard</a>
+    <a href="/history" target="_blank">History</a>
+    <a href="/profile" target="_blank">Profile</a>
+    <a href="/logout">Logout</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" role="main">
+  <div>
+    <h1>Next-Gen AI for Plant Disease Detection</h1>
+    <p class="lead">Upload a leaf image to get AI diagnosis, severity, mortality, seasonal risk and personalized recommendations. Mascot follows your cursor — try it!</p>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button class="btn-main" onclick="document.getElementById('upload-section').scrollIntoView({behavior:'smooth'})">Upload Leaf</button>
+      <a class="btn btn-outline-light" href="/history" target="_blank">My History</a>
+    </div>
+
+    <div class="small-muted" style="margin-top:12px">Tip: Sign in to save predictions to your profile and dashboard.</div>
+  </div>
+
+  <!-- Mascot SVG -->
+  <div class="mascot-box" aria-hidden="true">
+    <svg id="mascot" width="320" height="320" viewBox="0 0 320 320">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#4dd0ae"/><stop offset="1" stop-color="#1b9a6b"/></linearGradient>
+      </defs>
+
+      <!-- pot -->
+      <rect x="95" y="200" width="130" height="70" rx="16" fill="#f7b733" stroke="#d18a00" stroke-width="3"/>
+      <rect x="85" y="185" width="150" height="30" rx="12" fill="#e8a84a"/>
+
+      <!-- leaves -->
+      <path d="M160 60 C120 20 80 40 90 110 C100 180 160 120 160 60 Z" fill="url(#g1)" stroke="#0a6c2f" stroke-width="2"/>
+      <path d="M160 60 C200 20 240 40 230 110 C220 180 160 120 160 60 Z" fill="#39b982" stroke="#0a6c2f" stroke-width="2"/>
+
+      <!-- face circle -->
+      <circle cx="160" cy="150" r="60" fill="#3bd07f" stroke="#0a6c2f" stroke-width="2"/>
+
+      <!-- eyes whites -->
+      <ellipse cx="140" cy="150" rx="18" ry="14" fill="#fff"/>
+      <ellipse cx="180" cy="150" rx="18" ry="14" fill="#fff"/>
+
+      <!-- pupils (we will move these) -->
+      <g id="pupilL_g" transform="translate(140,150)">
+        <circle id="pupilL" cx="0" cy="0" r="7" fill="#03202a"></circle>
+      </g>
+      <g id="pupilR_g" transform="translate(180,150)">
+        <circle id="pupilR" cx="0" cy="0" r="7" fill="#03202a"></circle>
+      </g>
+
+      <!-- smile -->
+      <path d="M130 180 Q160 200 190 180" stroke="#053f2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
+<!-- UPLOAD / PREDICTION -->
+<section id="upload-section" class="upload-card" aria-labelledby="upload-heading">
+  <h3 id="upload-heading">🌱 Upload your leaf for diagnosis</h3>
+
+  <form action="/predict" method="POST" enctype="multipart/form-data">
+    <div class="mb-2">
+      <input type="file" name="file" class="form-control" required>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button type="submit" class="btn btn-success">Analyze</button>
+      <button type="button" class="btn btn-outline-light" onclick="document.querySelector('input[name=file]').click()">Choose file</button>
+    </div>
+    <div class="small-muted mt-2">Supported: JPG, PNG. Max size: depends on your server config.</div>
+  </form>
+
+  {% if uploaded_image %}
+  <div class="result-card">
+    <div class="row g-3">
+      <div class="col-md-5">
+        <h5 class="mb-2">🖼 Uploaded</h5>
+        <img src="{{ uploaded_image }}" alt="uploaded" class="img-fluid rounded" style="max-height:320px;">
+      </div>
+
+      <div class="col-md-7">
+        <h5>🔍 Top Predictions</h5>
+        <ul class="list-group mb-3">
+          {% for cls, conf in predictions %}
+            <li class="list-group-item bg-dark text-light border-secondary">
+              <span class="kv">{{ cls }}</span>
+              <span style="float:right; font-weight:800; color:#00ffd1">{{ conf|round(2) }}%</span>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div>
+          <p class="mb-1"><strong>Crop:</strong> <span class="kv">{{ crop }}</span></p>
+          <p class="mb-1"><strong>Disease:</strong> <span class="kv">{{ disease }}</span></p>
+          <p class="mb-1"><strong>Severity:</strong> <span class="kv">{{ severity }}%</span></p>
+          <p class="mb-1"><strong>Mortality:</strong> <span class="kv">{{ mortality }}%</span></p>
+          <p class="mb-1"><strong>Seasonal Risk:</strong> <span class="kv">{{ seasonal_level|default('Low') }}</span> {% if seasonal_disease %}- <span class="kv">{{ seasonal_disease }}</span>{% endif %}</p>
+          <p class="mb-1"><strong>Combined Risk Score:</strong> <span class="kv">{{ risk_score|default(0) }}%</span></p>
+        </div>
+
+  <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+
+  <!-- English voice -->
+  <button class="btn btn-primary" onclick="speakEnglish()">🔊 Speak (English)</button>
+
+  <!-- Hindi voice -->
+  <button class="btn btn-success" onclick="speakHindi()">🔊 बोलें (हिंदी)</button>
+
+  <!-- PDF -->
+  <a
+    class="btn btn-warning"
+    href="/download_report?img={{ uploaded_image|urlencode }}&disease={{ disease|urlencode }}&crop={{ crop|urlencode }}&conf={{ confidence|default(0) }}&sev={{ severity }}&mort={{ mortality }}&risk={{ risk_score|default(0) }}"
+    >📄 Download PDF</a>
+</div>
+      </div>
+    </div>
+
+    <hr style="margin:18px 0; border-color: rgba(255,255,255,0.05)">
+
+    <h5 class="mb-2">💡 Recommendations</h5>
+    <ul>
+      {% for step in solution.treatment %}
+        <li>{{ step }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+</section>
+
+<!-- ================= MASCOT EYE FOLLOW ================= -->
+<script>
+(function () {
+  const mascot = document.getElementById("mascot");
+  if (!mascot) return;
+
+  const pupilL = document.getElementById("pupilL_g");
+  const pupilR = document.getElementById("pupilR_g");
+
+  const baseL = { x: 0, y: 0 };
+  const baseR = { x: 0, y: 0 };
+
+  function getBaseTransform(node) {
+    const t = node.getAttribute("transform");
+    if (!t) return { x: 0, y: 0 };
+    const match = t.match(/translate\(([-0-9.]+),\s*([-0-9.]+)\)/);
+    if (!match) return { x: 0, y: 0 };
+    return { x: parseFloat(match[1]), y: parseFloat(match[2]) };
+  }
+
+  Object.assign(baseL, getBaseTransform(pupilL));
+  Object.assign(baseR, getBaseTransform(pupilR));
+
+  const maxX = 10;
+  const maxY = 7;
+
+  function onMove(e) {
+    const rect = mascot.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    const mx = e.clientX;
+    const my = e.clientY;
+
+    const dx = mx - cx;
+    const dy = my - cy;
+
+    const angle = Math.atan2(dy, dx);
+    const dist = Math.min(1, Math.hypot(dx, dy) / 200);
+
+    const ox = Math.cos(angle) * dist * maxX;
+    const oy = Math.sin(angle) * dist * maxY;
+
+    pupilL.setAttribute("transform", `translate(${baseL.x + ox}, ${baseL.y + oy})`);
+    pupilR.setAttribute("transform", `translate(${baseR.x + ox}, ${baseR.y + oy})`);
+  }
+
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("touchmove", onMove, { passive: true });
+})();
+</script>
+
+<!-- ================= VOICE OUTPUT ================= -->
+
+<script>
+//  HINDI FUNCTION (translation + Hindi speech)
+async function speakHindi() {
+  const crop = "{{ crop|default('unknown') }}";
+  const disease = "{{ disease|default('unknown') }}";
+  const severity = "{{ severity|default(0) }}";
+  const mortality = "{{ mortality|default(0) }}";
+  const risk = "{{ risk_score|default(0) }}";
+
+  let rec = "{{ solution.treatment | join('. ') | replace('\\n',' ') | replace('\"','') if solution and solution.treatment else '' }}";
+
+  const englishText = `Detected crop: ${crop}. Detected disease: ${disease}. Severity ${severity} percent. Estimated mortality ${mortality} percent. Risk score ${risk} percent. Recommendations: ${rec}`;
+
+  let hindiText = englishText;
+  try {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(englishText)}&langpair=en|hi`;
+      const response = await fetch(url);
+      const data = await response.json();
+      hindiText = data.responseData.translatedText;
+  } catch (error) {
+      console.error("Translation failed, using fallback.");
+  }
+
+  const u = new SpeechSynthesisUtterance(hindiText);
+  u.lang = "hi-IN";
+  u.rate = 0.95;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+</script>
+
+<script>
+//  ENGLISH FUNCTION (pure English speech)
+function speakEnglish() {
+  const crop = "{{ crop|default('unknown') }}";
+  const disease = "{{ disease|default('unknown') }}";
+  const severity = "{{ severity|default(0) }}";
+  const mortality = "{{ mortality|default(0) }}";
+  const risk = "{{ risk_score|default(0) }}";
+
+  let rec = "{{ solution.treatment | join('. ') | replace('\\n',' ') | replace('\"','') if solution and solution.treatment else '' }}";
+
+  const englishText = `Detected crop: ${crop}. Detected disease: ${disease}. Severity ${severity} percent. Estimated mortality ${mortality} percent. Risk score ${risk} percent. Recommendations: ${rec}`;
+
+  const u = new SpeechSynthesisUtterance(englishText);
+  u.lang = "en-US";
+  u.rate = 0.95;
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+</script>
+
+
+<!-- ================= BLINKING ================= -->
+<script>
+(function () {
+  const eyeL = document.querySelector("#eyeL");
+  const eyeR = document.querySelector("#eyeR");
+  if (!eyeL || !eyeR) return;
+
+  function blink() {
+    eyeL.classList.add("blink");
+    eyeR.classList.add("blink");
+
+    setTimeout(() => {
+      eyeL.classList.remove("blink");
+      eyeR.classList.remove("blink");
+    }, 150);
+
+    setTimeout(blink, 3000 + Math.random() * 3000);
+  }
+
+  setTimeout(blink, 2000);
+})();
+</script>
+
+
+
+</body>
+</html>
